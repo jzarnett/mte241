@@ -25,7 +25,7 @@ Paging helps, but there is a limit.
 
 A program requiring more memory than the physical memory cannot run. 
 
-Maybe that seems ridiculous in the modern era of 16, 32+GB?
+Maybe that seems ridiculous in the modern era of 16, 32, 64~GB?
 
 Server or supercomputer systems working on large datasets may require more memory than is available in the machine.
 
@@ -58,7 +58,7 @@ Code to handle unusual situations may not be needed except occasionally.
 
  Startup code is needed at the beginning of the program, but then never again. 
  
-Data structures and collections may be declared to be very large even when it is not actually needed (e.g., the \texttt{ArrayList} in Java defaults to 16 elements.)
+Data structures and collections may be declared to be very large even when it is not actually needed (e.g., the \texttt{ArrayList} in Java defaults to 10 elements.)
 
 \end{frame}
 
@@ -397,7 +397,7 @@ If memory access takes 200~ns and a disk read 8~ms, we can roughly estimate the 
 
 If the page fault rate is high, performance is awful. 
 
-If performance of the computer is to be reasonable, say around 10\%, the page fault rate has to be very, very low. On the order of $10^{-6}$. 
+If performance of the computer is to be reasonable, say a degradation of less than 10\%, the page fault rate has to be very, very low. On the order of $10^{-6}$. 
 
 \end{frame}
 

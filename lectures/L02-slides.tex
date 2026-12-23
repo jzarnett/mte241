@@ -61,7 +61,7 @@ Some languages let you ignore the details, but this is C, so...
 \begin{frame}
 \frametitle{Stack Memory}
 
-Stack is an area of memory where we add \& remove data as it it's a stack data structure: push and pop; LIFO behaviour.
+Stack is an area of memory where we add \& remove data as if it's a stack data structure: push and pop; LIFO behaviour.
 
 When something is put on the stack, it's in the ``next'' space.
 
@@ -99,7 +99,7 @@ The OS sets up the stack for the executing program.\\
 \begin{frame}
 \frametitle{Heap Memory}
 
-Heap memory is dramatically larger than stack size.
+Heap memory is dramatically larger than the stack.
 
 Things can be added to and removed from the heap memory at any point.
 
@@ -375,7 +375,7 @@ These can be converted via pointer-casts to different types.
 
 If the alignment is not respected, we get undefined behaviour.
 
-Also: if a request for an array of 10 \texttt{bool}s happen, how big is that?
+Also: if a request for an array of 10 \texttt{bool}s happens, how big is that?
 
 \end{frame}
 
@@ -423,14 +423,14 @@ You've learned about a few things that have the \texttt{\#} in C.
 
 These are \alert{precompiler directives}. 
 
-That's exactly what is sounds like: do this before main compilation.
+That's exactly what it sounds like: do this before main compilation.
 
 \end{frame}
 
 \begin{frame}
 \frametitle{Precompiler Directives}
 
-Some example precompiler directives"
+Some example precompiler directives:
 
 \begin{itemize}
 	\item \texttt{\#include}
@@ -495,11 +495,11 @@ The compiler doesn't just copy-paste everything into one megafile...
 \begin{frame}
 \frametitle{Object Files}
 
-Solution: files are compiled into objects (\texttt{*.o}) files.
+Solution: files are compiled into object (\texttt{*.o}) files.
 
 Object files are like incomplete executables.\\
 \quad They have executable code in them that can run, but...\\
-\quad They have unresolved ``links`` and no \texttt{main} start point.
+\quad They have unresolved ``links'' and no \texttt{main} start point.
 
 When making the final executable: bring all the objects together!
 
@@ -518,7 +518,7 @@ Resolving links is the job of the \alert{linker}.
 
 \begin{frame}
 \frametitle{Resolving the Links}
-The linker combines all executables and makes sure the links are connected to the right places.
+The linker combines all the object files and makes sure the links are connected to the right places.
 
 The linker also handles referencing shared libraries (e.g., \texttt{glibc}).
 
@@ -538,7 +538,7 @@ We won't focus on how the linker does the job -- that's for the compiler course!
 
 The executable code that goes in the \texttt{.text} section.
 
-The start symbol/address (\texttt{\_\_start()} which calls \texttt{main()}.
+The start symbol/address (\texttt{\_\_start()}), which calls \texttt{main()}.
 
 \begin{center}
   \includegraphics[width=0.3\textwidth]{images/taskmaster.jpg}

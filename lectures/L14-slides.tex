@@ -98,7 +98,7 @@ int main( int argc, char** argv ) {
     /* parent process */
     /* parent will wait for the child to complete */
     wait(&childStatus);
-    printf("Child Complete with status: %i \n", childStatus);
+    printf("Child Complete with status word: %i \n", childStatus);
     
   }
     
@@ -219,7 +219,7 @@ int main( int argc, char** argv ) {
   }
   
   if ( child_result != 0 ) {
-    printf( "Error %d Occurred.\n", child_result);
+    printf( "Error %d Occurred.\n", WEXITSTATUS(child_result));
   }
   if ( parent_result != 0 ) {
     printf( "Error %d Occurred.\n", parent_result);
@@ -359,7 +359,7 @@ void* do_something( void* start_params )
 
 	\begin{lstlisting}[language=C]
 void* function( void * void_arg ) {
-  parameters_t *arguments = (parameters_t*) args;
+  parameters_t *arguments = (parameters_t*) void_arg;
   /* continue after this */
 }
 \end{lstlisting}
@@ -428,7 +428,7 @@ New threads can create other threads.
 \begin{frame}
 	\frametitle{Oh... Guess You Didn't Need This After All}
 
-	Another way a thread might terminate is if the \texttt{pthread\_cancel} function.\\
+	Another way a thread might terminate is if the \texttt{pthread\_cancel} function is called.\\
 	\quad We'll come back to this topic in more detail soon.
 
 	A thread may also be terminated indirectly: if the entire process is terminated or if \texttt{main} finishes first (without calling \texttt{pthread\_exit} itself).

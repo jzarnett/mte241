@@ -106,7 +106,7 @@ It gets even worse if a disk head makes contact with the platter: this is called
 
 The platter surface is divided logically into different circular tracks, which are respectively divided up into sectors (blocks). 
 
-A set of tracks stacked vertically is called a column. 
+A set of tracks stacked vertically is called a cylinder. 
 
 When the disk is in use, a motor spins the platters at high speed and another one manipulates the positions of the arm.
 
@@ -216,7 +216,7 @@ This speed would be considered utterly unacceptable by the users.
 
 The order in which sectors are read from the disk makes a huge difference. 
 
-Decisions about how to store data on disk is extremely important. 
+Decisions about how to store data on disk are extremely important. 
 
 Not only is placement important, but how we schedule the reads and writes.
 
@@ -298,9 +298,9 @@ This routine is unfortunately subject to starvation.
 
 Suppose the disk head is at position 14. 
 
-While is is there, a new request at 24 arrives, making the request at 98 wait. 
+While it is there, a new request at 24 arrives, making the request at 98 wait. 
 
-If enough low-numbered requests arrive to arrive during execution, a request at a high number may be put off, potentially indefinitely. 
+If enough low-numbered requests arrive during execution, a request at a high number may be put off, potentially indefinitely. 
 
 The more requests occur, the more likely starvation is.
 
@@ -330,7 +330,7 @@ The SCAN algorithm is sometimes called the elevator algorithm.
 \begin{frame}
 \frametitle{SCAN Scheduling}
 
-If a request arrives just in front of the head (e.g, 129 arrives before 124 is serviced), it will be serviced virtually right away.
+If a request arrives just in front of the head (e.g., 129 arrives before 124 is serviced), it will be serviced virtually right away.
 
 If it is just after where the head has been (e.g., 123 after 124 has been serviced) it will wait until the direction reverses again. 
 

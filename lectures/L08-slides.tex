@@ -269,7 +269,7 @@ How much memory is lost to this overhead?\\
 If a unit is 4 bytes, the bitmap is about 3\% of memory; \\
 If it is 16 bytes the bitmap takes about 0.8\% of memory. 
 
-Finding a block of $k$ bytes requires searching the bitmap for a run of $\frac{8k}{n}$ zeros~.
+Finding a block of $k$ bytes requires searching the bitmap for a run of $\frac{8k}{n}$ zeros.
 
 \end{frame}
 
@@ -355,7 +355,7 @@ To solve this, we need a way to recombine the split blocks; \alert{coalescence}:
 \begin{frame}
 \frametitle{Coalescence}
 
-Coalescence is just the process or merging two adjacent free blocks into one. 
+Coalescence is just the process of merging two adjacent free blocks into one. 
 
 Dividing memory should be a reversible operation. 
 
@@ -579,7 +579,7 @@ When the block is split, the remaining free block is, hopefully, large enough to
 
 As with best fit, we must either:\\
 \quad (1) check each available block; or \\
-\quad (2) keep the block sorted by size, though decreasing size this time. 
+\quad (2) keep the blocks sorted by size, though decreasing size this time. 
 
 A max heap is appropriate, or a binomial or Fibonacci heap could also be appropriate.
 

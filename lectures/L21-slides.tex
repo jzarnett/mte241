@@ -64,7 +64,7 @@ Recall also that disks operate on blocks which, in their physical representation
 
 There are a million different file systems (UFS, HFS+, ZFS, NTFS, ext3, FAT32...) 
 
-They are all significantly different, there are some general principles. 
+They are all significantly different, but there are some general principles. 
 
 A file system will need to keep track of the total number of blocks, the number and locations of free blocks, the directory structure, and the files themselves.
 
@@ -122,7 +122,7 @@ There are several structures that are likely to be in memory for performance rea
 
 Creating a new file is the job of the logical file system. 
 
-Allocation of a new FCB (or re-use of an existing free FCB)
+Allocation of a new FCB (or re-use of an existing free FCB).
 
 \begin{center}
 	\includegraphics[width=0.4\textwidth]{images/fcb.png}
@@ -373,7 +373,7 @@ An AVL tree might be good as a way of storing ordered data.
 
 It does not match well with the block system of a hard drive. 
 
-Instead, we will examine a B-Tree, a variation on a binary search tree. 
+Instead, we will examine a B-Tree, a balanced, ordered tree. 
 
 
 \end{frame}
@@ -447,8 +447,8 @@ Insertion into the B-Tree is more complicated:
 \begin{enumerate}
 	\item Search the tree for the key. If it is not found, then we are at least looking at the block where it would be if it were there.
 	\item If this node has fewer than $2d-1$ keys (that is, it is not full), insert the key into this node in the proper sequence. The algorithm terminates.
-	\item If the node is full, split this node around the median key into two new nodes with $d-1$ keys each. Promote the median key to the higher level. If the new node is less than the median key, insert it in the left-hand new node; otherwise into the right.
-	\item The promoted node is inserted into the parent node in order, splitting the parent if the parent is already full.
+	\item If the node is full, split this node around the median key into two new nodes with $d-1$ keys each. Promote the median key to the higher level. If the new key is less than the median key, insert it in the left-hand new node; otherwise into the right.
+	\item The promoted key is inserted into the parent node in order, splitting the parent if the parent is already full.
 	\item If the process of promotion reaches the root node and the root is full, then splitting and promotion occurs and the height of the tree increases by 1.
 \end{enumerate}
 

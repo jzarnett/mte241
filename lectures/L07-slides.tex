@@ -44,11 +44,11 @@ Goals: learn about the stack, the Cortex M's stack pointers, and the Application
 
 
 \begin{frame}
-\frametitle{FIFO Behaviour}
+\frametitle{LIFO Behaviour}
 
 Remember that the stack is a LIFO data structure:
 
-\alert{Push} things on to the stack...
+\alert{Push} things onto the stack...
 
 \alert{Pop} things off of the stack...
 
@@ -149,7 +149,7 @@ PUSH and POP operations must be equal.
 	\includegraphics[width=0.5\textwidth]{images/balance-force.jpg}
 \end{center}
 
-So no have memory leaks, though we can run out of space (overflow).
+So we have no memory leaks, though we can run out of space (overflow).
 
 \end{frame}
 
@@ -203,7 +203,7 @@ At boot time SP is probably 0 (not good).
 
 At load time memory segments get set up.
 
-The vector reset table is used (see next slide).
+The reset vector table is used (see next slide).
 
 The initial value of the MSP (SP) is \texttt{0x0}...\\
 \quad Access it as: \texttt{uint32\_t* MSP\_INIT = *(uint32\_t*) 0;}
@@ -225,7 +225,7 @@ The initial value of the MSP (SP) is \texttt{0x0}...\\
 \begin{frame}
 \frametitle{Application Binary Interface}
 
-The ABI is rules developed by chip designers for compilers to know.
+The ABI is a set of rules developed by chip designers for compilers to know.
 
 \begin{center}
 	\includegraphics[width=0.3\textwidth]{images/thelaw.jpg}
@@ -246,9 +246,9 @@ Registers \texttt{R0 - R3} are the ``argument'' and ``result'' registers.\\
 \quad Precisely \texttt{4x4} bytes of space for arguments.
 
 Each register is one of:\\\begin{itemize}
-	\item A 4-byte type (e.g., \texttt{uint\_32})
+	\item A 4-byte type (e.g., \texttt{uint32\_t})
 	\item A smaller-than-4-byte type (space is wasted)
-	\item A portion of a larger type (e.g., half of a \texttt{uint\_64})
+	\item A portion of a larger type (e.g., half of a \texttt{uint64\_t})
 \end{itemize}
 
 

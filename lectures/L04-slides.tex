@@ -64,7 +64,7 @@
 
 	CPU time is valuable!
 
-	When an interrupt take place, the CPU might ignore it (rarely).
+	When an interrupt takes place, the CPU might ignore it (rarely).
 
 	More commonly: we need to \alert{handle} it in some way.
 
@@ -428,7 +428,7 @@ void readfile( int fd ) {
 \begin{frame}
 \frametitle{What about in the Cortex M4?}
 
-The Cortex uses the function \texttt{SVC}.\\
+The Cortex uses the instruction \texttt{SVC}.\\
 \quad Other systems like x86 have different ones, and sometimes multiple.
 
 User programs don't usually call \texttt{SVC} directly, but instead call an API and that wraps the system call.
@@ -535,7 +535,7 @@ void SVC_Handler_Main( uint32_t *svc_args) {
 This framework is very basic, and is missing a few things.
 
 There's no way to pass arguments from user programs to system calls...\\
-\quad And no way to return arguments either.
+\quad And no way to return values either.
 
 The introduction to the UNIX system call suggested how to do this (stack).
 

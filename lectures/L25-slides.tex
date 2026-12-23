@@ -19,7 +19,7 @@
 \begin{frame}
 	\frametitle{Synchronization}
 
-	If a computer only ever did exactly one thing at a time we would have no concurrency and therefore no concurrency (co-ordination) problems.
+	If a computer only ever did exactly one thing at a time we would have no concurrency and therefore no co-ordination problems.
 
 	A system with multiple processes or multiple threads will have concurrency.
 
@@ -186,7 +186,7 @@
 \begin{frame}
 	\frametitle{Heisenbugs}
 
-	This is, what is referred to as a ``Heisenbug''.
+	This is what is referred to as a ``Heisenbug''.
 
 	This has nothing to do with the ``Breaking Bad'' TV show.
 
@@ -207,7 +207,7 @@
 	\frametitle{Shared Data and Atomic Operations}
 	We noted earlier that the need for co-ordination in inter-process communication arises from the fact that some area of memory is shared.
 
-	We also know that all the threads of a process share the same data:.
+	We also know that all the threads of a process share the same data.
 
 	Simple example of a shared variable \texttt{x} is manipulated by two threads $A$ and $B$:
 
@@ -580,7 +580,7 @@
 \begin{frame}
 	\frametitle{Disabling Interrupts}
 
-	If we have multiple processors the disabling interrupts will not be sufficient.
+	If we have multiple processors, disabling interrupts will not be sufficient.
 
 	But maybe we're on the right track by getting hardware involved.
 
@@ -600,7 +600,7 @@
 	Its semantics in C are:
 
 	\begin{verbatim}
-boolean test_and_set( int* i ) {
+bool test_and_set( int* i ) {
   if ( *i == 0 ) {
     *i = 1;
     return true;
@@ -618,7 +618,7 @@ boolean test_and_set( int* i ) {
 	Now let us put it into action.
 
 	\begin{verbatim}
-while ( !test_and_set( busy ) ) {
+while ( !test_and_set( &busy ) ) {
    /* Wait for my turn */
 }
 /* critical section */

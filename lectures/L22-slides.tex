@@ -34,7 +34,7 @@ There are three major ways that we could allocate the disk space to files:\\
 \frametitle{Contiguous Allocation}
 Contiguous: a file occupies a set of contiguous blocks on disk. 
 
-So a file is allocated, starting at block $b$ and is $n$ blocks in size, the file takes up blocks $b, b+1, b+2, ..., b+(n-1)$. 
+So if a file is allocated, starting at block $b$ and is $n$ blocks in size, the file takes up blocks $b, b+1, b+2, ..., b+(n-1)$. 
 
 This is advantageous, because if we want to access block $b$ on disk, accessing $b+1$ requires no head movement, so seek time is nonexistent to minimal.
 
@@ -329,7 +329,7 @@ Counting is a slight improvement on this where we also store a number $k$ of fre
 
 So, if block 27 is followed by three consecutive free blocks, instead of having 27, 28, 29, 30 as entries, it will show (27, 4). 
 
-The entries may be stored in a balanced tree for efficient operations.~
+The entries may be stored in a balanced tree for efficient operations.
 
 
 
@@ -408,6 +408,8 @@ Then do the things written down.
 
 Then we consider the transaction complete.
 
+Transactions have \texttt{BEGIN} and \texttt{END} statements, so a partly-written transaction can be identified as incomplete in the log.
+
 \end{frame}
 
 \begin{frame}
@@ -427,11 +429,11 @@ When an entire transaction is completed, it is removed from the log file. If the
 
 If zero, there is no problem: nothing was in progress at the time of the crash. 
 
-If there are some, then the transactions were not completed and the operations should still be carried out. 
+If the full transaction is in the log, it can be re-tried so all its changes are applied (or it can be undone).
 
-If a transaction was aborted (not committed), we walk backwards through the log entries to undo any completed operations.
+A partial transaction (no \texttt{END}) must be aborted: we have no idea what other steps were supposed to follow.
 
-Thus, we go back to the state before the start of the transaction.
+To abort, we walk backwards through the log entries to undo any completed operations, going back to the state before the start of the transaction.
 
 
 
@@ -451,7 +453,7 @@ As a side benefit, we can sometimes re-order the writes to get better performanc
 \begin{frame}
 \frametitle{ZFS Approach}
 
-The approach in the Solaris ZFS approach is similar, but not identical. 
+The approach in Solaris ZFS is similar, but not identical. 
 
 Blocks are never overwritten with new data.\\
 \quad Instead, a transaction writes all data and metadata to new blocks. 

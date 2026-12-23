@@ -50,7 +50,7 @@ Maybe a better name for this is ``Memory Mapped Control''.
 
 The device is controlled via setting some voltages (1s, 0s) on the chip.
 
-If we map those to memory locations, we know how to read write the 1s and 0s to the device just as if it were memory.
+If we map those to memory locations, we know how to read and write the 1s and 0s to the device just as if it were memory.
 
 \end{frame}
 
@@ -352,7 +352,7 @@ Read-only.
 \begin{frame}
 \frametitle{Basic GPIO Driver}
 
-Very basic GPIO driver: Read PC 13 (user button 1), write to PA5 (LED 2, green).
+Very basic GPIO driver: Read PC13 (user button 1), write to PA5 (LED 2, green).
 
 General plan:
 
@@ -466,7 +466,7 @@ But before we leave the topic, maybe you had a different idea of what memory-map
 
 
 \begin{frame}
-	\frametitle{Altenative: \texttt{mmap()}}
+	\frametitle{Alternative: \texttt{mmap()}}
 
 	An alternative use for memory-mapping in UNIX involves the use of \texttt{mmap()}, a function nominally used to map a file into memory.
 
@@ -500,7 +500,7 @@ void* mmap( void* address, size_t length, int protection, int flag,
 \begin{frame}
 	\frametitle{Protection Flags}
 
-	Valid values are \texttt{PROT\_NONE}, \texttt{PROT\_READ}, \texttt{PROT\_WRITE}, and \texttt{PROT\_EXECUTE}.
+	Valid values are \texttt{PROT\_NONE}, \texttt{PROT\_READ}, \texttt{PROT\_WRITE}, and \texttt{PROT\_EXEC}.
 
 	They can be combined with the bitwise OR operator.
 

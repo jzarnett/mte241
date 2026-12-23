@@ -84,7 +84,7 @@ I am the CPU and a particular book is the piece of data needed.
 
 If the data is in the cache: the book is on a bookshelf in my office.
 
-If the data for the CPU on a magnetic hard disk, I have to get the book from Library and Archives Canada in Ottawa (550 km away).\\
+If the data for the CPU is on a magnetic hard disk, I have to get the book from Library and Archives Canada in Ottawa (550 km away).\\
 \quad And I would have to walk.
 
 \end{frame}
@@ -105,7 +105,7 @@ This is the data transfer mechanism between most components.
 
 It is the physical wires that connect things.
 
-Every sort of communication using the same bus.\\
+Every sort of communication uses the same bus.\\
 \quad Contention for this resource is a limiting factor. 
 
 \end{frame}
@@ -270,7 +270,7 @@ CPUs are a lot faster than memory and it is best if we do not keep them waiting.
 \begin{frame}
 \frametitle{Variable Size?}
 
-Caches can operate on data of any size, the CPU's operate on blocks of fixed size. 
+Caches in general can hold data of any size, but the CPU's cache operates on fixed-size blocks. 
 
 An entry in a cache is often called a \alert{line}. 
 
@@ -398,7 +398,7 @@ We could, of course, just select a random one...\\
 \frametitle{Block Replacement Algorithms}
 To make an intelligent decision about what sort of strategy to choose, we need to know a few things about how data is accessed in a system.
 
-Here's some patterns about usage:\\
+Here are some patterns about usage:\\
 \begin{enumerate}
 	\item The 90/10 rule.
 	\item The principle of \alert{temporal locality}. 
@@ -414,7 +414,7 @@ Example: a function that sums up all the values of an array.
 
 The sum variable is accessed repeatedly, and the fact that it was recently accessed means it is likely to be accessed again soon. 
 
-The array being accessed at index $i$ now means it is likely that the array at index $i+1$ is likely to be accessed soon.
+The array being accessed at index $i$ now means it is likely that the array at index $i+1$ will be accessed soon.
 
 \end{frame}
 
@@ -504,7 +504,7 @@ Some addresses are reserved for I/O, peripherals, chip settings...
 \begin{frame}
 \frametitle{That's Nice?}
 
-Every kind of data (RAM, Flash, etc) are accessed via pointers.
+Every kind of data (RAM, Flash, etc.) is accessed via pointers.
 
 This reduces the maximum potential size of RAM.\\
 \quad Address ranges are limited.

@@ -55,7 +55,7 @@ A special machine instruction that is performed in a single instruction cycle an
 \frametitle{Testing and Setting}
 
 \begin{lstlisting}[language=C]
-boolean test_and_set( int* i ) {
+bool test_and_set( int* i ) {
   if ( *i == 0 ) {
     *i = 1;
     return true;
@@ -68,7 +68,7 @@ boolean test_and_set( int* i ) {
 An example of the code that uses the \texttt{test\_and\_set} routine:
 
 \begin{lstlisting}[language=C]
-while ( !test_and_set( busy ) ) {
+while ( !test_and_set( &busy ) ) {
    /* Wait for my turn */
 }
 /* critical section */
@@ -319,7 +319,7 @@ How should this work if we don't give priority to either side?
 
 At first we might consider two counters; one for readers and one for writers. 
 
-If the readers counters is 7, is that seven readers currently in the room or seven readers waiting to enter? 
+If the readers counter is 7, is that seven readers currently in the room or seven readers waiting to enter? 
 
 It's hard to know and we'll need some more accounting.
 

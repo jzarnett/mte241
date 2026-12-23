@@ -44,7 +44,7 @@ You have also been told that there's the stack and the heap, libraries and instr
 
 Both are true; they are views of memory at different levels of abstraction. 
 
-Each of the elements such as the stack, the heap, the standard C library, et cetera, are known as \alert{segments}.
+Each of the elements such as the stack, the heap, the standard C library, et cetera, is known as a \alert{segment}.
 
 \begin{center}
 	\includegraphics[width=0.4\textwidth]{images/segfault.png}
@@ -227,7 +227,7 @@ Not just how many GB of memory are in the physical machine.
 \begin{frame}
 \frametitle{Page Tables}
 
-Now that we have multiple segments for each process and they are no longer contiguous, it is insufficient to have a base address and a limit.
+Now that we have multiple pages for each process and they are no longer contiguous, it is insufficient to have a base address and a limit.
 
 Each process needs a page table, to keep track of which pages are located where in memory. 
 
@@ -410,7 +410,7 @@ Other programs and code can easily be shared, such as compilers, libraries, and 
 
 In fact, any code can be shared as long as it is reentrant (also sometimes called pure or stateless). 
 
-This is code that does not change when it is executed that has no state.
+This is code that does not change when it is executed and has no state.
 
 
 \end{frame}
@@ -453,7 +453,7 @@ Suppose we have a two level system.
 \begin{frame}
 \frametitle{Hierarchical Paging}
 
-If the page number is $p$, the first $k$ bits indicate the \alert{outer page}. 
+If the page number is $p$ bits, the first $k$ bits indicate the \alert{outer page}. 
 
 The outer page contains some information about where the \alert{inner pages} are. 
 
@@ -551,7 +551,7 @@ The PDP-11 was an example of a system that had this architecture.\\
 
 The page table was therefore 8 entries and kept in fast registers. 
 
-This might work if the number of entries in the page table is small (~256 entries). 
+This might work if the number of entries in the page table is small (like... 8 or 16 entries). 
 
 The page table can easily be something like 1 million entries.\\
 \quad Does your CPU have 1 million registers? If so...?
